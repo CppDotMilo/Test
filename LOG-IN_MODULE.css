@@ -1,0 +1,134 @@
+/* ---------- 1. PAGE BASICS ---------- */
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background-color: #172554;
+    /* royal blue */
+    color: white;
+    text-align: center;
+}
+
+/* The gold part of the logo text */
+.gold {
+    color: #facc15;
+}
+
+#title {
+    padding-top: 50px;
+}
+
+/* School name pinned to the upper right corner */
+.school-name {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #facc15;
+    padding-top: 21px;
+    padding-right: 148px;
+}
+
+/* Logo pinned to the upper left corner */
+.logo {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    display: flex;
+    /* puts the icon and the name side by side */
+    align-items: center;
+    /* lines them up vertically */
+    gap: 10px;
+    /* space between icon and name */
+    padding-top: 14px;
+    padding-left: 148px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Square badge that holds each role icon */
+.icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background-color: #172554;
+    color: #facc15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Keeps content in the middle and not too wide */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+p {
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+/* ---------- 2. THE THREE CARDS ---------- */
+.cards {
+    display: flex;
+    /* puts the cards side by side */
+    gap: 20px;
+    /* space between cards */
+    flex-wrap: wrap;
+    /* cards move to the next line on small screens */
+    margin: 30px 0;
+}
+
+.card {
+    flex: 1;
+    /* all cards share the width equally */
+    min-width: 220px;
+    padding: 24px;
+    background-color: white;
+    color: #0f172a;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.card:hover {
+    border-color: #fde047;
+    /* light gold border on hover */
+}
+
+/* Added by JavaScript when a card is clicked */
+.card.selected {
+    border-color: #facc15;
+    background-color: #fefce8;
+}
+
+.card p {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* ---------- 3. CONTINUE BUTTON ---------- */
+#continue-button {
+    padding: 16px 40px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background-color: #1e3a8a;
+    color: #93c5fd;
+}
+
+/* Style used once a role is picked */
+#continue-button.ready {
+    background-color: #facc15;
+    color: #0f172a;
+    cursor: pointer;
+}
