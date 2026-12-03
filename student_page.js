@@ -1,6 +1,6 @@
 const REQUESTS_KEY = 'eduspace.roomRequests';
 const SESSION_KEY = 'eduspace.currentStudent';
-const LOGIN_PAGE = 'student_log-in.html';
+const LOGIN_PAGE = 'student_page.html';
 
 // Send visitors who are not logged in back to the login page.
 let currentStudent = null;
