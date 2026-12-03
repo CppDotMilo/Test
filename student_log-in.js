@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'eduspace.studentAccounts';
 const ITERATIONS = 120000;
 const SESSION_KEY = 'eduspace.currentStudent';
-const HOME_PAGE = '../STUDENT_PAGE/student_page.html';
+const HOME_PAGE = 'student_page.html';
 
 const loginForm = document.getElementById('login-panel');
 const registerForm = document.getElementById('register-panel');
