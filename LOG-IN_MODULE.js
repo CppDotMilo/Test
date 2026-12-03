@@ -1,9 +1,14 @@
 // This function runs when a card is clicked.
 // "role" will be "Student", "Teacher", or "Admin".
 const rolePages = {
+    /*
     Student: '../STUDENT_LOG-IN/student_log-in.html',
     Teacher: '../TEACHER_LOG-IN/teacher_log-in.html',
     Admin: '../ADMIN_FIXED/admin_fixed.html'
+    */
+    Student: 'student_log-in.html',
+    Teacher: 'teacher_log-in.html',
+    Admin: 'admin_fixed.html'
 };
 let selectedRole = null;
 
@@ -33,5 +38,6 @@ function selectRole(role) {
 document.getElementById('continue-button').addEventListener('click', () => {
     if (selectedRole) {
         window.location.href = rolePages[selectedRole];
+        
     }
 });
