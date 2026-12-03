@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+    <title>EduSpace - Teacher Access</title>
+    <link rel="stylesheet" href="teacher_log-in.css">
+    <script src="teacher_log-in.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../LOG-IN_MODULE/LOG-IN_MODULE.html" aria-label="Return to EduSpace role selection">
+            <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="2" y="2" width="38" height="38" rx="11" fill="#172554" stroke="#facc15" stroke-width="2.5" />
+                <polygon points="21,10 33,16.5 21,23 9,16.5" fill="#facc15" />
+                <path d="M13 21v7c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">Edu<span class="gold">Space</span></span>
+        </a>
+        <span class="school-name">STI COLLEGE DAVAO</span>
+    </header>
+
+    <main class="page-content">
+        <section class="auth-card" aria-labelledby="page-title">
+            <div class="card-heading">
+                <span class="eyebrow">TEACHER PORTAL</span>
+                <h1 id="page-title">Welcome to Edu<span class="gold">Space</span></h1>
+                <p>Sign in to continue, or create an account to get started.</p>
+            </div>
+
+            <div class="mode-switch" role="tablist" aria-label="Teacher account options">
+                <button class="mode-button active" id="login-tab" type="button" role="tab"
+                    aria-selected="true" aria-controls="login-panel" data-mode="login">
+                    Log in
+                </button>
+                <button class="mode-button" id="register-tab" type="button" role="tab"
+                    aria-selected="false" aria-controls="register-panel" data-mode="register">
+                    Create account
+                </button>
+            </div>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+            <form id="login-panel" class="auth-form" role="tabpanel" aria-labelledby="login-tab">
+                <div class="field">
+                    <label for="login-teacher-id">Teacher ID</label>
+                    <input id="login-teacher-id" name="teacherId" type="text" autocomplete="username"
+                        inputmode="numeric" pattern="[0-9]+" title="Enter numbers only"
+                        placeholder="Enter your Teacher ID" required>
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password"
+                        placeholder="Enter your password" required>
+                </div>
+                <button class="submit-button" type="submit">Log in</button>
+            </form>
+
+            <form id="register-panel" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden>
+                <div class="field">
+                    <label for="register-teacher-id">Teacher ID</label>
+                    <input id="register-teacher-id" name="teacherId" type="text" autocomplete="username"
+                        inputmode="numeric" pattern="[0-9]+" title="Enter numbers only"
+                        placeholder="Enter your Teacher ID" required>
+                </div>
+                <div class="field">
+                    <label for="register-teacher-name">Teacher name</label>
+                    <input id="register-teacher-name" name="teacherName" type="text" autocomplete="name"
+                        placeholder="Enter your full name" required>
+                </div>
+                <div class="field">
+                    <label for="register-password">Password</label>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password"
+                        placeholder="Create a password" required>
+                </div>
+                <button class="submit-button" type="submit">Create account</button>
+            </form>
+
+            <section id="signed-in-panel" class="signed-in-panel" aria-live="polite" hidden>
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <h2>You’re signed in</h2>
+                <p id="teacher-summary"></p>
+                <button id="logout-button" class="secondary-button" type="button">Log out</button>
+            </section>
+
+            <p class="demo-notice">
+                @STI College Davao
+            </p>
+        </section>
+    </main>
+</body>
+</html>
