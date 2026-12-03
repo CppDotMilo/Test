@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+    <title>EduSpace - Home</title>
+    <link rel="stylesheet" href="student_page.css">
+    <script src="student_page.js" defer></script>
+</head>
+
+<body>
+    <div class="notice-bar" id="notice-bar" role="region" aria-label="Notifications">
+        <span class="notice-count" id="notice-count"></span>
+        <p class="notice-text" id="notice-text" aria-live="polite"></p>
+        <div class="notice-actions">
+            <button type="button" id="notice-prev" aria-label="Previous notification">‹</button>
+            <button type="button" id="notice-next" aria-label="Next notification">›</button>
+            <button type="button" id="notice-close" aria-label="Dismiss notifications">✕</button>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="student_page.html" aria-label="EduSpace home">
+            <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="2" y="2" width="38" height="38" rx="11" fill="#172554" stroke="#facc15" stroke-width="2.5" />
+                <polygon points="21,10 33,16.5 21,23 9,16.5" fill="#facc15" />
+                <path d="M13 21v7c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7" stroke="#fef08a" stroke-width="2.2"
+                    stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">Edu<span class="gold">Space</span></span>
+        </a>
+        <div class="header-right">
+            <span class="school-name">STI COLLEGE DAVAO</span>
+            <a class="logout-link" id="logout-link" href="../STUDENT_LOG-IN/student_log-in.html">Log out</a>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <h1 id="welcome-title">Classroom hub</h1>
+            <div class="welcome-meta">
+                <p id="student-info"></p>
+                <p id="today-label"></p>
+            </div>
+        </section>
+
+        <div class="grid">
+            <div class="col">
+                <section class="panel calendar-panel" aria-labelledby="cal-title">
+                    <div class="panel-head">
+                        <h2 id="cal-title">Calendar</h2>
+                        <div class="cal-nav">
+                            <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+                            <span id="cal-month" aria-live="polite"></span>
+                            <button type="button" id="cal-next" aria-label="Next month">›</button>
+                        </div>
+                    </div>
+                    <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-month"></div>
+                    <div class="day-detail">
+                        <h3 id="day-title"></h3>
+                        <ul id="day-list" class="plain-list"></ul>
+                    </div>
+                </section>
+
+                <section class="panel history-panel" aria-labelledby="hist-title">
+                    <div class="panel-head">
+                        <h2 id="hist-title">My requests</h2>
+                    </div>
+                    <ul id="request-list" class="plain-list"></ul>
+                </section>
+            </div>
+
+            <div class="col">
+                <section class="panel rooms-panel" aria-labelledby="rooms-title">
+                    <div class="panel-head">
+                        <h2 id="rooms-title">Room availability</h2>
+                        <span class="summary" id="rooms-summary"></span>
+                    </div>
+                    <div class="room-controls">
+                        <div class="field">
+                            <label for="slot-select">Time slot</label>
+                            <select id="slot-select"></select>
+                        </div>
+                    </div>
+                    <p class="hint" id="rooms-for"></p>
+
+                    <div class="room-preview" id="room-preview"></div>
+
+                    <button type="button" class="more-button" id="rooms-toggle" aria-haspopup="dialog">More</button>
+                </section>
+
+                <section class="panel request-panel" aria-labelledby="req-title">
+                    <div class="panel-head">
+                        <h2 id="req-title">Request a classroom</h2>
+                    </div>
+                    <div id="request-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+                    <form id="request-form" class="auth-form" novalidate>
+                        <div class="field">
+                            <label for="req-room">Room</label>
+                            <select id="req-room" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="req-date">Date</label>
+                            <input id="req-date" type="date" required>
+                        </div>
+                        <div class="two">
+                            <div class="field">
+                                <label for="req-start">Start</label>
+                                <select id="req-start" required></select>
+                            </div>
+                            <div class="field">
+                                <label for="req-end">End</label>
+                                <select id="req-end" required></select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="req-purpose">Purpose</label>
+                            <textarea id="req-purpose" rows="3" maxlength="200"
+                                placeholder="e.g. Group study for STEM-12 research defense" required></textarea>
+                        </div>
+                        <button class="submit-button" type="submit">Send request</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <dialog id="rooms-dialog" class="room-dialog rooms-dialog" aria-labelledby="rooms-dialog-title">
+        <div class="dialog-head">
+            <h2 id="rooms-dialog-title">Room availability</h2>
+            <button type="button" id="rooms-dialog-close" aria-label="Close room availability">✕</button>
+        </div>
+        <p class="hint" id="rooms-dialog-summary"></p>
+        <div class="room-tools">
+            <div class="field">
+                <label for="dialog-slot">Time slot</label>
+                <select id="dialog-slot"></select>
+            </div>
+            <div class="field search-field">
+                <label for="room-search">Search rooms</label>
+                <input id="room-search" type="search" autocomplete="off"
+                    placeholder="Try &quot;comlab&quot;, &quot;301&quot;, a subject, section or teacher">
+            </div>
+            <div class="chips" role="group" aria-label="Filter rooms">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="vacant">Vacant</button>
+                <button type="button" class="chip" data-filter="occupied">Occupied</button>
+            </div>
+        </div>
+        <div class="rooms" id="rooms"></div>
+    </dialog>
+
+    <dialog id="room-dialog" class="room-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-head">
+            <h2 id="dialog-title"></h2>
+            <button type="button" id="dialog-close" aria-label="Close room details">✕</button>
+        </div>
+        <p class="hint" id="dialog-sub"></p>
+        <ul id="dialog-list" class="plain-list"></ul>
+    </dialog>
+</body>
+
+</html>
